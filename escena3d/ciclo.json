@@ -1,0 +1,48 @@
+{
+  "tipos": {
+    "energia": { "color": "#ffe7c2", "nombre": "Energía renovable" },
+    "agua": { "color": "#3f73ff", "nombre": "Agua" },
+    "datos": { "color": "#a8d4ff", "nombre": "Datos y control" },
+    "producto": { "color": "#d2d4d8", "nombre": "Hidrógeno y campo" }
+  },
+  "nodos": [
+    { "id": "sol", "titulo": "Sol", "detalle": "Paneles del domo", "icono": "sol" },
+    { "id": "mar", "titulo": "Mar", "detalle": "Energía de las olas", "icono": "ola" },
+    { "id": "red", "titulo": "Baterías y red", "detalle": "Energía del CITE", "icono": "rayo" },
+    { "id": "agua", "titulo": "Agua", "detalle": "Ciclo del domo", "icono": "gota" },
+    { "id": "ia", "titulo": "Centro de datos IA", "detalle": "Bajo el espejo de agua", "icono": "chip", "centro": true },
+    { "id": "electrolisis", "titulo": "Electrólisis", "detalle": "2 H₂O → 2 H₂ + O₂", "icono": "celda" },
+    { "id": "h2", "titulo": "Hidrógeno verde", "detalle": "Almacenado en tanques", "icono": "h2" },
+    { "id": "campo", "titulo": "Fertilizante", "detalle": "Amoníaco para el campo", "icono": "hoja" }
+  ],
+  "flujos": [
+    { "de": "sol", "a": "red", "tipo": "energia" },
+    { "de": "mar", "a": "red", "tipo": "energia" },
+    { "de": "red", "a": "agua", "tipo": "energia" },
+    { "de": "red", "a": "ia", "tipo": "energia" },
+    { "de": "red", "a": "electrolisis", "tipo": "energia" },
+    { "de": "agua", "a": "ia", "tipo": "agua" },
+    { "de": "agua", "a": "electrolisis", "tipo": "agua" },
+    { "de": "ia", "a": "agua", "tipo": "datos" },
+    { "de": "ia", "a": "red", "tipo": "datos" },
+    { "de": "ia", "a": "electrolisis", "tipo": "datos" },
+    { "de": "electrolisis", "a": "h2", "tipo": "producto" },
+    { "de": "h2", "a": "campo", "tipo": "producto" }
+  ],
+  "disposiciones": {
+    "ancha": {
+      "lienzo": [1200, 640],
+      "caja": [214, 88],
+      "centro": [236, 108],
+      "posiciones": { "sol": [118, 130], "mar": [118, 480], "red": [380, 305], "agua": [680, 90], "ia": [680, 305], "electrolisis": [680, 530], "h2": [938, 530], "campo": [1082, 330] },
+      "curvas": { "agua>ia": -52, "ia>agua": -52, "red>ia": 0, "ia>red": 62, "agua>electrolisis": -330, "red>agua": -36, "red>electrolisis": 36, "h2>campo": 34 }
+    },
+    "alta": {
+      "lienzo": [400, 960],
+      "caja": [160, 84],
+      "centro": [168, 98],
+      "posiciones": { "sol": [98, 60], "mar": [302, 60], "red": [200, 214], "agua": [84, 402], "ia": [315, 402], "electrolisis": [200, 590], "h2": [200, 745], "campo": [200, 900] },
+      "curvas": { "agua>ia": 68, "ia>agua": 68, "red>ia": -18, "ia>red": -40, "agua>electrolisis": 22, "ia>electrolisis": -22 }
+    }
+  }
+}

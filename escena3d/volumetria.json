@@ -1,0 +1,333 @@
+{
+  "_nota": "Volumetría del CITE trazada desde plano-nivel1-t.png (escala ≈ 0.119 m/px, calibrada con el Ø 29.1 m del domo, lámina 34). Unidades en metros. Origen = centro del domo. x = este, n = norte. Ángulos en grados, convención matemática (0 = este, 90 = norte, antihorario). Alturas de bloques estimadas a partir de los renders aéreos ren-08 / ren-09 (no son cotas de proyecto).",
+  "domo": {
+    "radio": 14.55,
+    "altura": 16.1,
+    "_fuente": "Lámina 34: diámetro de la envolvente 29.1 m, altura 16.1 m, 6 brazos reticulados, corona Ø 6.3 m con 72 boquillas.",
+    "brazos": 6,
+    "anguloPrimerBrazo": 0,
+    "coronaRadio": 3.15,
+    "boquillas": 72,
+    "cuencaCentralRadio": 5.4
+  },
+  "espejoAgua": {
+    "radio": 25.6
+  },
+  "anilloCirculacion": {
+    "rInt": 25.6,
+    "rExt": 30
+  },
+  "puentes": [
+    {
+      "ang": 90,
+      "r0": 14.55,
+      "r1": 31.5
+    },
+    {
+      "ang": 270,
+      "r0": 14.55,
+      "r1": 28.5
+    }
+  ],
+  "bloques": [
+    {
+      "id": "produccion",
+      "nombre": "1 Producción",
+      "rInt": 67,
+      "rExt": 104,
+      "a0": 47,
+      "a1": 133,
+      "altura": 12
+    },
+    {
+      "id": "laboratorios",
+      "nombre": "2 Laboratorios",
+      "rInt": 31.5,
+      "rExt": 56,
+      "a0": 46,
+      "a1": 134,
+      "altura": 7
+    },
+    {
+      "id": "publico",
+      "nombre": "5 Bloque público",
+      "rInt": 29,
+      "rExt": 56.5,
+      "a0": 152,
+      "a1": 226,
+      "altura": 6.5
+    },
+    {
+      "id": "aulas",
+      "nombre": "4 Aulas",
+      "rInt": 28.5,
+      "rExt": 58,
+      "a0": 238,
+      "a1": 334,
+      "altura": 7
+    },
+    {
+      "id": "administracion",
+      "nombre": "4 Administración",
+      "rInt": 38.5,
+      "rExt": 59,
+      "a0": 340,
+      "a1": 389,
+      "altura": 7.5
+    }
+  ],
+  "residencia": {
+    "nombre": "6 Residencia",
+    "barra": [
+      [
+        -110.1,
+        122.6
+      ],
+      [
+        -97,
+        122.6
+      ],
+      [
+        -90.4,
+        77.4
+      ],
+      [
+        -101.7,
+        75
+      ]
+    ],
+    "circulo": {
+      "x": -91.6,
+      "n": 65.5,
+      "r": 9.8
+    },
+    "altura": 9
+  },
+  "circuloPublico": {
+    "nombre": "Plaza circular oeste",
+    "x": -74.4,
+    "n": -14.3,
+    "r": 14,
+    "altura": 0.6
+  },
+  "exportacion": {
+    "nombre": "7 Exportación y almacenamiento",
+    "patio": [
+      [
+        87.5,
+        72.6
+      ],
+      [
+        149.5,
+        72.6
+      ],
+      [
+        149.5,
+        114.2
+      ],
+      [
+        87.5,
+        114.2
+      ]
+    ],
+    "almacen": [
+      [
+        104,
+        97.6
+      ],
+      [
+        130,
+        97.6
+      ],
+      [
+        130,
+        110.7
+      ],
+      [
+        104,
+        110.7
+      ]
+    ],
+    "alturaAlmacen": 8
+  },
+  "estacionamientos": [
+    {
+      "nombre": "8 Estacionamiento este",
+      "poligono": [
+        [
+          75.6,
+          6
+        ],
+        [
+          117.2,
+          -3.6
+        ],
+        [
+          117.2,
+          -71.6
+        ],
+        [
+          87.5,
+          -71.6
+        ],
+        [
+          65.5,
+          -55.9
+        ]
+      ]
+    },
+    {
+      "nombre": "Estacionamiento noroeste",
+      "poligono": [
+        [
+          -89.8,
+          83.3
+        ],
+        [
+          -43.4,
+          83.3
+        ],
+        [
+          -43.4,
+          117.8
+        ],
+        [
+          -89.8,
+          117.8
+        ]
+      ]
+    }
+  ],
+  "vialidad": [
+    [
+      [
+        -57.7,
+        117.8
+      ],
+      [
+        0,
+        113.6
+      ],
+      [
+        33.9,
+        111.9
+      ],
+      [
+        63.7,
+        97.6
+      ],
+      [
+        87.5,
+        77.4
+      ]
+    ]
+  ],
+  "rutasAgua": {
+    "_nota": "Recorrido conceptual del agua (descripción del autor): sale del domo por los ejes de los brazos y se reparte por arcos dentro de cada bloque.",
+    "radiales": [
+      {
+        "ang": 90,
+        "r1": 100,
+        "destino": "laboratorios + producción (eje norte)"
+      },
+      {
+        "ang": 60,
+        "r1": 98,
+        "destino": "laboratorios + producción"
+      },
+      {
+        "ang": 120,
+        "r1": 98,
+        "destino": "laboratorios + producción"
+      },
+      {
+        "ang": 180,
+        "r1": 45,
+        "destino": "público"
+      },
+      {
+        "ang": 240,
+        "r1": 46,
+        "destino": "aulas"
+      },
+      {
+        "ang": 300,
+        "r1": 46,
+        "destino": "aulas"
+      },
+      {
+        "ang": 0,
+        "r1": 50,
+        "destino": "administración"
+      }
+    ],
+    "arcos": [
+      {
+        "r": 44,
+        "a0": 52,
+        "a1": 128
+      },
+      {
+        "r": 80,
+        "a0": 52,
+        "a1": 128
+      },
+      {
+        "r": 45,
+        "a0": 158,
+        "a1": 220
+      },
+      {
+        "r": 46,
+        "a0": 242,
+        "a1": 330
+      },
+      {
+        "r": 50,
+        "a0": -16,
+        "a1": 26
+      }
+    ]
+  },
+  "espejoProduccion": {
+    "_nota": "Franja de agua de ~10 m entre laboratorios y producción (plano y comentario del autor), con puente/corredor central en el eje norte. Si carga volumen.glb, los radios se leen del modelo.",
+    "rInt": 56.5,
+    "rExt": 66.5,
+    "a0": 47,
+    "a1": 133,
+    "puente": 4.8
+  },
+  "_modelos": "media/modelos/*.glb: cúpula, brazos y corona (FBX de Revit, decimados) y volumen.glb (VOLUMEN.fbx, masas apoyadas en y=0: en Revit están 4.84 m sobre la base del domo).",
+  "energiaMar": {
+    "_nota": "Columna de agua oscilante (energía de las olas), conceptual según lámina 39; posición esquemática al norte de producción, hacia el mar. Ruta: turbina -> producción -> red del domo.",
+    "x": -30,
+    "n": 124,
+    "ruta": [
+      [
+        -30,
+        124,
+        9.5
+      ],
+      [
+        -30,
+        112,
+        3
+      ],
+      [
+        -29,
+        104,
+        13.5
+      ],
+      [
+        -20,
+        70,
+        1.2
+      ],
+      [
+        -5,
+        16,
+        0.8
+      ]
+    ]
+  }
+}

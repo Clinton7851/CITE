@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Tokens de Diseño Maestro — NEUTRA® & FLUXLAB
+   Extraído de 00_sistema-diseno/DESIGN.md
+   ========================================================================== */
+
+:root {
+  /* Paleta principal */
+  --abyss: #030408;
+  --obsidian: #090b10;
+  --cobalt: #0038ff;
+  --cobalt-bright: #1c58ff;
+  --pa-navy: #070b24;
+  --pa-cobalt: #1d3fd0;
+  --pa-paper: #ecebe5;
+  --aiuc-peach: #f6e2d0;
+  --aiuc-sage: #dfe5cf;
+  --silver: #d2d4d8;
+  --paper: #f7f8fa;
+  --white: #ffffff;
+
+  /* Tintas y líneas */
+  --ink-dark: #0a0b0f;
+  --ink-muted: #454954;
+  --ink-light: #f6f8fc;
+  --ink-light-soft: #d0dcff;
+  --rule-light: #dadce2;
+  --rule-silver: #b3b7c0;
+  --rule-dark: rgba(255, 255, 255, 0.16);
+
+  /* Tipografía */
+  --font-sans: "Switzer", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-switzer: "Switzer", sans-serif;
+  --font-geist: "Geist", sans-serif;
+  --font-host: "Host Grotesk", sans-serif;
+  --text-display: clamp(3.3rem, 14.8vw, 13rem);
+  --text-headline: clamp(2.1rem, 4.4vw, 4.1rem);
+  --text-title: 1.25rem;
+  --text-body: 1rem;
+  --text-label: 0.75rem;
+
+  /* Radios */
+  --radius-none: 0px;
+  --radius-badge: 3px;
+  --radius-input: 6px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* Espaciado, layout y movimiento */
+  --container-max: 1400px;
+  --gutter: clamp(18px, 3.5vw, 48px);
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 44px;
+  --space-band: 72px;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
