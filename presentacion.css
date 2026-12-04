@@ -1,0 +1,34 @@
+/* Solo para la versión publicada: presentación continua, sin herramientas de imprenta. */
+:root { --sheet-scale: 1; }
+html, body { height: auto; min-height: 100%; overflow-x: hidden; }
+html { overflow-y: auto; }
+body { display: block; overflow: visible; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+.stage-viewport { display: block; overflow: visible; min-height: 0; padding: 24px 0 64px; }
+.slides-track { position: static; display: flex; flex-direction: column; align-items: center; gap: 24px; transform: none; transition: none; }
+.sheet-frame { flex: none; width: var(--frame-width); height: var(--frame-height); }
+.sheet-frame:has(> .blank-sheet) { display: none; }
+.print-guides { display: none !important; }
+img, svg image { -webkit-user-drag: none; }
+
+.web-contador { position: fixed; right: 14px; bottom: 14px; z-index: 20; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; background: rgba(8, 10, 16, .82); color: #f6f8fc; font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; pointer-events: none; }
+
+@media (max-width: 760px) {
+  .stage-viewport { padding: 8px 0 52px; }
+  .slides-track { gap: 8px; }
+  .web-contador { right: 8px; bottom: 8px; }
+}
+
+/* Gota de la portada: video; en Safari, imagen que flota */
+video.cover-water { background: transparent; }
+.cover-water-flota { animation: gota-flota 5s ease-in-out infinite alternate; }
+@keyframes gota-flota { from { transform: translateY(-1.6mm) scale(.99); } to { transform: translateY(1.6mm) scale(1.015); } }
+@media (prefers-reduced-motion: reduce) { .cover-water-flota { animation: none; } }
+
+/* La versión en línea no se imprime */
+@media print {
+  :root { background: #fff; }
+  html, body { width: auto; height: auto; min-height: 0; overflow: visible; background: #fff; }
+  body > * { display: none !important; }
+  body::before { content: "CITE Hidrógeno Verde · La impresión no está disponible en la versión en línea."; display: block; padding: 20mm; color: #0a0b0f; font-size: 14px; }
+}
