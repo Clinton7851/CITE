@@ -128,6 +128,24 @@ seccion3d({
   },
 });
 
+// Relatos: «El problema» (globo) y «Lo que cambia» (mapa del Perú). Texto y barra avanzan con el 3D.
+function relato({ seccion, lienzo, cargar }) {
+  const pasosR = gsap.utils.toArray(`${seccion} .relato-pasos li`);
+  const rutaR = gsap.utils.toArray(`${seccion} .ruta li`);
+  const total = pasosR.length;
+  seccion3d({
+    seccion, lienzo, cargar,
+    marcarTexto: (p) => {
+      const n = Math.min(total - 1, Math.floor(p * total));
+      activar(pasosR, n);
+      activar(rutaR, n);
+      rutaR.forEach((li, i) => li.style.setProperty("--llenado", gsap.utils.clamp(0, 1, p * total - i).toFixed(3)));
+    },
+  });
+}
+relato({ seccion: ".problema", lienzo: "#lienzo-problema", cargar: async (nodo, op) => (await import("./escena3d/globo.js")).crearGlobo(nodo, op) });
+relato({ seccion: ".cambio", lienzo: "#lienzo-cambio", cargar: async (nodo, op) => (await import("./escena3d/peru.js")).crearPeru(nodo, op) });
+
 const etapas = gsap.utils.toArray(".etapas li");
 const ruta = gsap.utils.toArray(".ruta li");
 seccion3d({

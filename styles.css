@@ -35,7 +35,8 @@ h2, h3 { text-wrap: balance; }
 .pausa[aria-pressed="true"] .i-play { display: block; }
 .pausa[aria-pressed="true"] { background: var(--white); color: var(--ink-dark); }
 .quieto .atmosfera::after, .quieto .ola, .quieto .ciclo-flujo { animation-play-state: paused; }
-@media (max-width: 640px) { .barra-enlaces a:not(.pastilla) { display: none; } .barra-enlaces { gap: 12px; } .pausa { width: 38px; height: 38px; } .pastilla { padding: 12px 16px; } }
+@media (max-width: 900px) { .barra-enlaces a:not(.pastilla) { display: none; } .barra-enlaces { gap: 12px; } }
+@media (max-width: 640px) { .pausa { width: 38px; height: 38px; } .pastilla { padding: 12px 16px; } }
 
 /* 1 · Portada */
 .portada { position: relative; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate; }
@@ -79,8 +80,12 @@ h2, h3 { text-wrap: balance; }
 
 /* Horizontes: funden cada banda con la siguiente, como el degradado de la portada */
 .puente { height: clamp(260px, 56vh, 540px); margin-block: -1px; }
-.puente-noche { background: linear-gradient(180deg, #d2d4d8 0%, #bac8e3 14%, #88abff 27%, #3f73ff 40%, #0038ff 51%, #07196b 70%, #050a22 85%, #030408 100%); }
-.puente-dia { background: linear-gradient(180deg, #030408 0%, #050a22 15%, #07196b 30%, #0038ff 49%, #3f73ff 60%, #88abff 73%, #bac8e3 85%, #ffffff 100%); }
+/* La solución: transición larga del gris del problema al blanco del campo */
+.solucion { position: relative; display: grid; justify-items: center; align-content: center; gap: clamp(22px, 4vh, 40px); min-height: 118svh; padding: clamp(80px, 14vh, 160px) var(--gutter) clamp(120px, 22vh, 240px); text-align: center; color: var(--ink-dark); background: linear-gradient(180deg, #e6e8ed 0%, #eceef1 30%, #f6f7f9 62%, var(--white) 100%); }
+.solucion-marca { display: flex; align-items: center; gap: 12px; font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--cobalt); }
+.solucion-marca span { width: 34px; height: 3px; background: var(--cobalt); }
+.solucion-titulo { font-size: clamp(2.3rem, 6.6vw, 6rem); font-weight: 300; line-height: .95; letter-spacing: -.05em; text-transform: none; text-align: left; }
+.solucion-texto { max-width: 40ch; font-size: clamp(1.05rem, 1.6vw, 1.35rem); line-height: 1.4; color: var(--ink-muted); }
 .puente-tarde { background: linear-gradient(180deg, #e6e8ed 0%, #bac8e3 15%, #88abff 28%, #3f73ff 40%, #0038ff 51%, #07196b 70%, #050a22 85%, #030408 100%); }
 
 /* El sitio en dron, primera toma del motor */
@@ -125,6 +130,14 @@ h2, h3 { text-wrap: balance; }
 .ciclo-svg.enfocado .ciclo-flujo:not(.si) { opacity: .1; }
 .ciclo-svg.enfocado .ciclo-nodo:not(.si) { opacity: .3; }
 @media (max-width: 900px) { .ciclo-cabeza { grid-template-columns: 1fr; } }
+/* En computadora el ciclo va en vertical: texto fijo a la izquierda y la gráfica alta a la derecha (disposición «alta» de ciclo3d.js) */
+@media (min-width: 901px) {
+  .ciclo { grid-template-columns: minmax(0, 1fr) minmax(420px, 640px); align-items: start; column-gap: clamp(40px, 7vw, 120px); }
+  .ciclo-cabeza { grid-template-columns: 1fr; max-width: 520px; justify-self: end; position: sticky; top: clamp(100px, 22vh, 220px); }
+  .ciclo-cabeza p { margin-bottom: 0; }
+  .ciclo-lienzo { max-width: 640px; justify-self: start; }
+  .ciclo-lienzo.en-3d { height: clamp(1120px, 160svh, 1480px); }
+}
 @media (max-width: 760px) { .ciclo-lienzo.en-3d { height: 940px; } .ciclo-lienzo { max-width: 440px; } .ciclo-titulo { font-size: 15.5px; } .ciclo-detalle { font-size: 11.5px; } .leyenda-motor { top: 64px; right: auto; left: var(--gutter); flex-direction: row; } }
 
 /* 3 · Motor */
@@ -179,6 +192,60 @@ h2, h3 { text-wrap: balance; }
   .campo-respaldo { width: 100%; height: 55%; top: 14%; }
   .ruta { bottom: 22px; }
   .ruta li { font-size: .69rem; letter-spacing: 0; }
+}
+
+/* Relatos con 3D fijo: «El problema» (claro, globo) y «Lo que cambia» (oscuro, mapa del Perú) */
+.relato { position: relative; height: 380vh; }
+.relato-fijo { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.relato-lienzo { position: absolute; inset: 0; }
+.relato-lienzo canvas { display: block; }
+.relato-texto, .relato .ruta { z-index: 1; }
+.relato-fijo::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.relato-texto { position: absolute; left: var(--gutter); top: clamp(76px, 13vh, 140px); bottom: 108px; width: min(36%, 460px); display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.relato-texto h2 { font-size: clamp(2.4rem, 5.4vw, 5.2rem); font-weight: 300; line-height: .92; letter-spacing: -.05em; }
+.relato-pasos { position: relative; height: 260px; }
+.relato-pasos li { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 10px; opacity: 0; transform: translateY(16px); transition: opacity .45s, transform .6s var(--ease-expo); }
+.relato-pasos li.activo { opacity: 1; transform: none; }
+.relato-pasos h3 { font-size: clamp(1.5rem, 2.4vw, 2.3rem); font-weight: 400; line-height: 1.02; letter-spacing: -.04em; }
+.relato-pasos p { max-width: 38ch; line-height: 1.5; }
+.relato-pasos .cifra { font-size: clamp(2.6rem, 4.6vw, 4.4rem); font-weight: 300; line-height: .9; letter-spacing: -.05em; color: var(--cobalt); font-variant-numeric: tabular-nums; }
+.relato-pasos .fuente, .relato-pasos .antes { font-size: .7rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; }
+.relato .ruta-problema { grid-template-columns: repeat(3, 1fr); }
+
+.relato-claro { background: #e6e8ed; color: var(--ink-dark); }
+.relato-claro .relato-fijo { background: linear-gradient(180deg, var(--silver) 0%, #dfe1e5 55%, #e6e8ed 100%); }
+.relato-claro .relato-fijo::after { background: linear-gradient(90deg, #d9dbdf 0%, rgba(217, 219, 223, .94) 28%, rgba(220, 222, 226, .6) 37%, rgba(222, 224, 228, 0) 47%); }
+.relato-claro .relato-pasos p:not(.cifra) { color: var(--ink-muted); }
+
+.relato-oscuro { background: var(--abyss); color: var(--ink-light); }
+.relato-oscuro .relato-fijo { background: radial-gradient(ellipse 70% 60% at 64% 52%, #0b1a66 0%, #070b24 50%, #030408 100%); }
+.relato-oscuro .relato-fijo::after { background: linear-gradient(90deg, #030408 0%, rgba(3, 4, 8, .9) 28%, rgba(3, 4, 8, .55) 37%, rgba(3, 4, 8, 0) 47%); }
+.relato-oscuro .relato-pasos p { color: var(--ink-light-soft); }
+.relato-oscuro .relato-pasos .antes { color: #8fa9ff; }
+/* «Lo que cambia»: el texto va al centro y cada paso lleva sus pictogramas */
+.cambio .relato-texto { justify-content: flex-start; }
+.cambio .relato-pasos { height: 330px; margin-block: auto; }
+.cambio .relato-pasos li { top: 50%; bottom: auto; transform: translateY(calc(-50% + 16px)); gap: 12px; }
+.cambio .relato-pasos li.activo { transform: translateY(-50%); }
+.pictos { display: flex; gap: 10px; margin-bottom: 8px; }
+.pictos svg { width: 64px; height: 64px; padding: 14px; fill: none; stroke: #9ab4ff; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; border: 1px solid rgba(154, 180, 255, .32); border-radius: 14px; background: radial-gradient(circle at 50% 40%, rgba(28, 88, 255, .28), rgba(7, 11, 36, .5) 70%); }
+.pictos svg:first-child { stroke: var(--white); border-color: rgba(28, 88, 255, .9); background: radial-gradient(circle at 50% 40%, rgba(28, 88, 255, .55), rgba(11, 26, 102, .55) 75%); }
+.relato-oscuro .ruta li { border-top-color: rgba(208, 220, 255, .22); color: var(--ink-light-soft); }
+.relato-oscuro .ruta li.activo { color: var(--ink-light); }
+@media (max-width: 760px) {
+  .relato-texto { top: 66px; bottom: 76px; width: calc(100% - 2 * var(--gutter)); }
+  .relato-texto h2 { font-size: 2rem; }
+  .relato-pasos { height: 230px; }
+  .relato-pasos li { gap: 7px; }
+  .relato-pasos p { font-size: .9rem; }
+  .relato-pasos .cifra { font-size: 2.4rem; }
+  .cambio .relato-texto { justify-content: space-between; }
+  .cambio .relato-pasos { height: 270px; margin-block: 0; }
+  .cambio .relato-pasos li { top: auto; bottom: 0; transform: translateY(16px); }
+  .cambio .relato-pasos li.activo { transform: none; }
+  .pictos svg { width: 46px; height: 46px; padding: 10px; border-radius: 11px; }
+  .relato-claro .relato-fijo::after { background: linear-gradient(180deg, rgba(217, 219, 223, 0) 0%, rgba(222, 224, 228, 0) 56%, rgba(226, 228, 232, .96) 68%, #e6e8ed 100%); }
+  .relato-oscuro .relato-fijo::after { background: linear-gradient(180deg, rgba(3, 4, 8, 0) 0%, rgba(3, 4, 8, 0) 56%, rgba(3, 4, 8, .94) 68%, #030408 100%); }
 }
 
 /* 5 · Video */

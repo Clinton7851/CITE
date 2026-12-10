@@ -793,7 +793,9 @@ export async function crearEscena(contenedor, opciones = {}) {
   const CLAVES = [
     { p: 0.000, pol: 0.001, az: -0.22, t: [18, 0, -25], w: 285, h: 218 },   // A planta
     { p: 0.141, pol: 0.10,  az: 0.06,  t: [16, 0, -22], w: 275, h: 212 },
-    { p: 0.298, pol: 0.98,  az: 0.50,  t: [8, 2, -14],  w: 215, h: 150 },   // B domo
+    // B domo: la cámara se acerca mientras se arma (bloques, retícula, brazos y corona) y se aleja al terminar
+    { p: 0.250, pol: 0.95,  az: 0.45,  t: [0, 8, 0],    w: 88,  h: 62 },
+    { p: 0.355, pol: 1.00,  az: 0.85,  t: [0, 8, 0],    w: 80,  h: 58 },
     { p: 0.462, pol: 0.92,  az: 0.95,  t: [0, 5, -8],   w: 150, h: 96 },    // C agua
     { p: 0.600, pol: 1.24,  az: 1.55,  t: [0, 7.5, 0],  w: 50,  h: 36 },    // D esfera
     { p: 0.700, pol: 0.80,  az: 2.05,  t: [-4, 6, -12], w: 175, h: 112 },   // E energía
