@@ -116,7 +116,7 @@ ScrollTrigger.create({ trigger: ".motor", start: "top bottom", end: "top top", s
 
 seccion3d({
   seccion: ".motor", lienzo: "#lienzo",
-  cargar: async (nodo, op) => (await import("./escena3d/domo.js")).crearEscena(nodo, op),
+  cargar: async (nodo, op) => (await import("./escena3d/domo.js?v=65ab8547")).crearEscena(nodo, op),
   mapa: (bruto) => gsap.utils.clamp(0, 1, (bruto - TOMA * 0.8) / (1 - TOMA * 0.8)),
   marcarTexto: (p, bruto) => {
     disolver(bruto);
@@ -143,14 +143,14 @@ function relato({ seccion, lienzo, cargar }) {
     },
   });
 }
-relato({ seccion: ".problema", lienzo: "#lienzo-problema", cargar: async (nodo, op) => (await import("./escena3d/globo.js")).crearGlobo(nodo, op) });
-relato({ seccion: ".cambio", lienzo: "#lienzo-cambio", cargar: async (nodo, op) => (await import("./escena3d/peru.js")).crearPeru(nodo, op) });
+relato({ seccion: ".problema", lienzo: "#lienzo-problema", cargar: async (nodo, op) => (await import("./escena3d/globo.js?v=65ab8547")).crearGlobo(nodo, op) });
+relato({ seccion: ".cambio", lienzo: "#lienzo-cambio", cargar: async (nodo, op) => (await import("./escena3d/peru.js?v=65ab8547")).crearPeru(nodo, op) });
 
 const etapas = gsap.utils.toArray(".etapas li");
 const ruta = gsap.utils.toArray(".ruta li");
 seccion3d({
   seccion: ".campo", lienzo: "#lienzo-campo",
-  cargar: async (nodo, op) => (await import("./escena3d/proceso.js")).crearProceso(nodo, op),
+  cargar: async (nodo, op) => (await import("./escena3d/proceso.js?v=65ab8547")).crearProceso(nodo, op),
   marcarTexto: (p) => {
     const n = Math.min(3, Math.floor(p * 4));
     activar(etapas, n);
@@ -177,14 +177,14 @@ new IntersectionObserver(async ([e]) => {
   cicloCargando = true;
   try {
     cicloNodo.classList.add("en-3d");
-    const { crearCiclo3d } = await import("./escena3d/ciclo3d.js");
+    const { crearCiclo3d } = await import("./escena3d/ciclo3d.js?v=65ab8547");
     ciclo = await crearCiclo3d(cicloNodo, { reducido, movil });
     escenas.push(ciclo);
     ciclo.activa(true);
   } catch (error) {
     console.warn("Sin maqueta 3D del ciclo; queda el diagrama.", error);
     cicloNodo.classList.remove("en-3d");
-    const { crearCiclo } = await import("./escena3d/ciclo.js");
+    const { crearCiclo } = await import("./escena3d/ciclo.js?v=65ab8547");
     await crearCiclo(cicloNodo);
   }
   ScrollTrigger.refresh();
